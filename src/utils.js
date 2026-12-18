@@ -55,6 +55,7 @@ export function mascaraCpf(valor) {
   return d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 }
 
+<<<<<<< HEAD
 /** Resumo das séries de um exercício: "3 séries · 20 kg" ou "3 séries · 20 / 25 / 30 kg". */
 export function resumoSeries(series) {
   if (!series.length) return "Sem séries";
@@ -66,6 +67,8 @@ export function resumoSeries(series) {
 /** Data de hoje no formato AAAA-MM-DD (para campos de data). */
 export const hojeISO = () => new Date().toLocaleDateString("sv-SE");
 
+=======
+>>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
 export const emailValido = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 export function prazo(dias) {

@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+<<<<<<< HEAD
 import { Dumbbell, LayoutDashboard, LogOut, Megaphone, ShieldCheck, UserRound, Users, Wallet } from "lucide-react";
+=======
+import { LayoutDashboard, LogOut, UserRound, Users, Wallet } from "lucide-react";
+>>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
 import { useAuth } from "../context/AuthContext";
 import { PERFIS, primeiroNome } from "../utils";
 import { ConfirmarDialog } from "./ConfirmarDialog";
@@ -10,11 +14,15 @@ import { Avatar, Marca } from "./ui";
 const MENU = [
   { to: "/", rotulo: "Painel", icone: LayoutDashboard, end: true },
   { to: "/alunos", rotulo: "Alunos", icone: Users, perfis: ["admin", "professor"] },
+<<<<<<< HEAD
   { to: "/treinos", rotulo: "Treinos", icone: Dumbbell, perfis: ["admin", "professor"] },
   { to: "/avisos", rotulo: "Avisos", icone: Megaphone },
   // soDesktop: no celular a barra inferior não comporta tudo; o admin chega aqui pela tela de Perfil
   { to: "/planos", rotulo: "Planos", icone: Wallet, perfis: ["admin"], soDesktop: true },
   { to: "/equipe", rotulo: "Equipe", icone: ShieldCheck, perfis: ["admin"], soDesktop: true },
+=======
+  { to: "/planos", rotulo: "Planos", icone: Wallet, perfis: ["admin"] },
+>>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
   { to: "/perfil", rotulo: "Perfil", icone: UserRound },
 ];
 
@@ -35,8 +43,13 @@ export function Layout() {
     navigate("/login", { replace: true });
   }
 
+<<<<<<< HEAD
   const links = (classe, celular = false) =>
     itens.filter((item) => !(celular && item.soDesktop)).map((item) => (
+=======
+  const links = (classe) =>
+    itens.map((item) => (
+>>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
       <NavLink key={item.to} to={item.to} end={item.end} className={classe}>
         <item.icone aria-hidden="true" />
         <span>{item.rotulo}</span>
@@ -75,7 +88,11 @@ export function Layout() {
       </main>
 
       <nav className="menu-inferior" aria-label="Navegação">
+<<<<<<< HEAD
         {links("menu-inferior-link", true)}
+=======
+        {links("menu-inferior-link")}
+>>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
       </nav>
 
       <ConfirmarDialog

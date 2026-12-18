@@ -359,6 +359,7 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
 .nao-encontrado { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 0.75rem; padding: 2rem; text-align: center; }
 .nao-encontrado-codigo { font-size: 8rem; color: var(--c-primary); }
 .nao-encontrado h1 { font-size: 2.4rem; }
+<<<<<<< HEAD
 
 /* ───────── treinos e exercícios ───────── */
 .exercicios-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
@@ -385,3 +386,5 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
 .curtir[aria-pressed="true"] svg { fill: currentColor; }
 .membro { display: flex; align-items: flex-start; gap: 1rem; }
 .membro-texto { display: grid; gap: 0.3rem; justify-items: start; flex: 1; min-width: 0; }
+=======
+>>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
