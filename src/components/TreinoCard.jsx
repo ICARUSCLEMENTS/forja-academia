@@ -1,7 +1,6 @@
 import { Dumbbell } from "lucide-react";
 import { resumoSeries } from "../utils";
 
-/** Cartão de um treino: nome, objetivo e a lista de exercícios com as séries. `acoes` = botões opcionais no topo. */
 export function TreinoCard({ treino, acoes }) {
   return (
     <section className="card pilha-sm">
@@ -35,7 +34,6 @@ export function TreinoCard({ treino, acoes }) {
   );
 }
 
-/** Foto do exercício ou, se não houver, um ícone de halter. */
 export function ImagemExercicio({ exercicio, className = "" }) {
   return exercicio.imagem ? (
     <img src={exercicio.imagem} alt="" className={className} />

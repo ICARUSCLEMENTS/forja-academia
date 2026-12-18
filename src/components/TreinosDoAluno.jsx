@@ -9,10 +9,6 @@ import { TreinoCard } from "./TreinoCard";
 import { useToast } from "./Toast";
 import { Carregando, Erro } from "./ui";
 
-/**
- * Treinos e histórico de um aluno.
- * equipe = true: mostra as ações da equipe (atribuir modelo, criar e excluir treino).
- */
 export function TreinosDoAluno({ idAluno, equipe = false }) {
   const avisar = useToast();
   const treinos = useApi(() => treinosApi.doAluno(idAluno), [idAluno]);
@@ -22,11 +18,10 @@ export function TreinosDoAluno({ idAluno, equipe = false }) {
   const [modeloId, setModeloId] = useState("");
   const [registro, setRegistro] = useState({ idTreino: "", data: hojeISO(), observacoes: "" });
   const [ocupado, setOcupado] = useState(false);
-  const [confirmar, setConfirmar] = useState(null); // { tipo: "treino" | "registro", item }
+  const [confirmar, setConfirmar] = useState(null);
 
   const nomeDoTreino = (id) => treinos.dados?.find((t) => t.id === id)?.nome ?? `Treino nº ${id}`;
 
-  /** Roda a ação, mostra o aviso e recarrega a lista indicada. */
   async function executar(acao, mensagem, lista) {
     setOcupado(true);
     try {
@@ -72,7 +67,6 @@ export function TreinosDoAluno({ idAluno, equipe = false }) {
           )}
         </div>
 
-        {/* Equipe: copiar um modelo da academia para o aluno */}
         {equipe && modelos.dados?.length > 0 && (
           <form className="linha" onSubmit={atribuir}>
             <select className="input campo-flex" value={modeloId} onChange={(e) => setModeloId(e.target.value)} aria-label="Modelo de treino">

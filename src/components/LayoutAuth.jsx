@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import fundo from "../assets/gym-login-bg.jpg";
 import { Marca } from "./ui";
 
-/** Tela de login: foto da academia à esquerda e formulário à direita (no celular, o formulário fica sobre a foto). */
 export function LayoutAuth({ titulo, subtitulo, children }) {
   useEffect(() => {
     document.title = `${titulo} · Forja`;

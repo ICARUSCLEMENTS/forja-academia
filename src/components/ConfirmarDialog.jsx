@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/** Janela de confirmação (usa o <dialog> nativo: Esc e clique fora fecham). */
 export function ConfirmarDialog({ aberto, titulo, descricao, textoConfirmar = "Confirmar", perigo, carregando, onConfirmar, onFechar }) {
   const ref = useRef(null);
 

@@ -11,7 +11,6 @@ import { emailValido, mascaraCpf, mascaraTelefone } from "../utils";
 
 const VAZIO = { nome: "", email: "", senha: "", telefone: "", cpf: "", administrador: false };
 
-/** Professores e administradores da academia (só administradores). */
 export default function Equipe() {
   const { usuario } = useAuth();
   const avisar = useToast();

@@ -12,13 +12,11 @@ const MENU = [
   { to: "/alunos", rotulo: "Alunos", icone: Users, perfis: ["admin", "professor"] },
   { to: "/treinos", rotulo: "Treinos", icone: Dumbbell, perfis: ["admin", "professor"] },
   { to: "/avisos", rotulo: "Avisos", icone: Megaphone },
-  // soDesktop: no celular a barra inferior não comporta tudo; o admin chega aqui pela tela de Perfil
   { to: "/planos", rotulo: "Planos", icone: Wallet, perfis: ["admin"], soDesktop: true },
   { to: "/equipe", rotulo: "Equipe", icone: ShieldCheck, perfis: ["admin"], soDesktop: true },
   { to: "/perfil", rotulo: "Perfil", icone: UserRound },
 ];
 
-/** Estrutura das telas logadas: menu lateral (desktop) ou barra inferior (celular). */
 export function Layout() {
   const { usuario, sair } = useAuth();
   const navigate = useNavigate();
@@ -62,7 +60,6 @@ export function Layout() {
         </button>
       </aside>
 
-      {/* Celular: barra superior com marca e botão de sair */}
       <header className="topo-mobile">
         <Marca />
         <button type="button" className="btn-icone" onClick={() => setConfirmarSaida(true)} aria-label="Sair da conta">

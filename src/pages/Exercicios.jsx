@@ -14,12 +14,11 @@ const VAZIO = { nome: "", grupo: "", imagem: null, video: "" };
 
 const normalizar = (t = "") => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-/** Biblioteca de exercícios usada para montar os treinos (equipe). */
 export default function Exercicios() {
   const avisar = useToast();
   const lista = useApi(exerciciosApi.listar);
   const [busca, setBusca] = useState("");
-  const [editando, setEditando] = useState(null); // null = fechado; {} = novo; exercício = edição
+  const [editando, setEditando] = useState(null);
   const [excluir, setExcluir] = useState(null);
   const [excluindo, setExcluindo] = useState(false);
 
@@ -115,7 +114,6 @@ export default function Exercicios() {
   );
 }
 
-/** Cadastro e edição de um exercício (o mesmo formulário). */
 function FormExercicio({ inicial, onSalvo, onCancelar }) {
   const avisar = useToast();
   const [form, setForm] = useState({ ...VAZIO, ...inicial, video: inicial.video ?? "" });

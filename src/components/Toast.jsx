@@ -3,7 +3,6 @@ import { CheckCircle2, Info } from "lucide-react";
 
 const ToastContext = createContext(() => {});
 
-/** Aviso rápido no canto da tela. Uso: const avisar = useToast(); avisar("Aluno salvo"). */
 export function ToastProvider({ children }) {
   const [aviso, setAviso] = useState(null);
 

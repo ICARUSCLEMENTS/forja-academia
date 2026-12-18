@@ -7,7 +7,6 @@ import { TreinosDoAluno } from "../components/TreinosDoAluno";
 import { Carregando, Erro, Info, StatusBadge } from "../components/ui";
 import { data, duracao, moeda, prazo, primeiroNome } from "../utils";
 
-/** Mensagem conforme a situação do plano (null quando está tudo em dia). */
 function avisoDoPlano(aluno) {
   if (aluno.status === "sem") return "Você ainda não tem matrícula. Procure a recepção para escolher um plano.";
   if (aluno.status === "cancelado") return "Sua matrícula está cancelada. Fale com a recepção para voltar a treinar.";
@@ -16,7 +15,6 @@ function avisoDoPlano(aluno) {
   return null;
 }
 
-/** Tela inicial do aluno: a própria matrícula e os dados de contato. */
 export default function PainelAluno() {
   const { usuario } = useAuth();
   const { dados: aluno, carregando, erro, recarregar } = useApi(() => painelApi.aluno(usuario), [usuario]);

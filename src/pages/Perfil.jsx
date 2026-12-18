@@ -50,7 +50,6 @@ export default function Perfil() {
       <div className="grade-perfil">
         <form className="card pilha" onSubmit={salvar} noValidate>
           {erroGeral && <div className="alerta alerta-erro">{erroGeral}</div>}
-          {/* Só o aluno tem foto no backend; a equipe aparece com as iniciais */}
           {usuario.perfil === "aluno" && <UploadFoto nome={form.nome} valor={form.foto} onChange={(url) => definir("foto", url)} />}
           <Campo rotulo="Nome" erro={erros.nome}>
             <input className="input" value={form.nome} onChange={(e) => definir("nome", e.target.value)} aria-invalid={!!erros.nome} />
@@ -78,7 +77,6 @@ export default function Perfil() {
               ))}
             </ul>
           </section>
-          {/* Atalhos do administrador (no celular, Planos e Equipe não cabem na barra inferior) */}
           {usuario.perfil === "admin" && (
             <section className="card pilha-sm">
               <span className="campo-rotulo">Gestão</span>

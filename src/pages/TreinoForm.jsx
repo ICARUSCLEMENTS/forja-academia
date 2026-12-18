@@ -10,10 +10,6 @@ import { Campo, Carregando, Erro } from "../components/ui";
 
 const OBJETIVOS = ["Hipertrofia", "Emagrecimento", "Condicionamento", "Força", "Adaptação"];
 
-/**
- * Montagem de treino (/treinos/novo). Com ?aluno=ID já vem como treino daquele aluno;
- * sem, a pessoa escolhe entre modelo da academia e treino de um aluno.
- */
 export default function TreinoForm() {
   const [params] = useSearchParams();
   const alunoInicial = params.get("aluno") ?? "";
@@ -33,7 +29,7 @@ function Formulario({ exercicios, alunos, alunoInicial }) {
   const navigate = useNavigate();
   const avisar = useToast();
   const [form, setForm] = useState({ nome: "", objetivo: OBJETIVOS[0], descricao: "", idAluno: alunoInicial });
-  const [itens, setItens] = useState([]); // [{ idExercicio, series, peso }]
+  const [itens, setItens] = useState([]);
   const [escolhido, setEscolhido] = useState("");
   const [erros, setErros] = useState({});
   const [salvando, setSalvando] = useState(false);
@@ -65,7 +61,6 @@ function Formulario({ exercicios, alunos, alunoInicial }) {
         nome: form.nome.trim(),
         objetivo: form.objetivo,
         descricao: form.descricao.trim() || null,
-        // Todas as séries de um exercício começam com o mesmo peso
         exercicios: itens.map((i) => ({
           id_exercicio: i.idExercicio,
           series: Array.from({ length: Number(i.series) }, (_, n) => ({ numero: n + 1, peso: Number(i.peso) || 0 })),

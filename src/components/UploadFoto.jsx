@@ -2,12 +2,8 @@ import { useRef, useState } from "react";
 import { Camera, LoaderCircle, Trash2 } from "lucide-react";
 import { Avatar } from "./ui";
 
-const TAMANHO_MAX = 5 * 1024 * 1024; // 5 MB
+const TAMANHO_MAX = 5 * 1024 * 1024;
 
-/**
- * Diminui a imagem (lado maior até `max` px) e devolve como texto (data URL).
- * O backend guarda a foto como texto no campo `foto`, então ela vai junto com os dados.
- */
 function reduzirImagem(arquivo, max = 320) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -25,7 +21,6 @@ function reduzirImagem(arquivo, max = 320) {
   });
 }
 
-/** Escolhe uma foto, diminui e devolve em onChange. */
 export function UploadFoto({ nome, valor, onChange, rotulo = "Foto" }) {
   const input = useRef(null);
   const [enviando, setEnviando] = useState(false);
@@ -33,7 +28,7 @@ export function UploadFoto({ nome, valor, onChange, rotulo = "Foto" }) {
 
   async function escolher(e) {
     const arquivo = e.target.files[0];
-    e.target.value = ""; // permite escolher o mesmo arquivo de novo
+    e.target.value = "";
     if (!arquivo) return;
     if (!arquivo.type.startsWith("image/")) return setErro("Escolha um arquivo de imagem (JPG, PNG...).");
     if (arquivo.size > TAMANHO_MAX) return setErro("A imagem deve ter no máximo 5 MB.");

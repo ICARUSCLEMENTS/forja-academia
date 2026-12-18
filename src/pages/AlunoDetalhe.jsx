@@ -11,7 +11,6 @@ import { useToast } from "../components/Toast";
 import { Avatar, Carregando, Erro, Info, StatusBadge } from "../components/ui";
 import { data, duracao, moeda, prazo } from "../utils";
 
-// Textos das confirmações de cada ação
 const DIALOGOS = {
   renovar: {
     titulo: "Renovar o plano?",
@@ -38,11 +37,10 @@ export default function AlunoDetalhe() {
   const navigate = useNavigate();
   const avisar = useToast();
   const { dados: aluno, carregando, erro, recarregar } = useApi(() => alunosApi.buscar(id), [id]);
-  const [confirmar, setConfirmar] = useState(null); // "renovar" | "cancelar" | "excluir"
+  const [confirmar, setConfirmar] = useState(null);
   const [ocupado, setOcupado] = useState(false);
   const [planoId, setPlanoId] = useState("");
 
-  /** Roda uma ação, mostra o aviso e recarrega o aluno (ou volta para a lista, ao excluir). */
   async function executar(acao) {
     setOcupado(true);
     try {
@@ -117,7 +115,6 @@ export default function AlunoDetalhe() {
                   </Info>
                 </dl>
               ) : (
-                // Aluno sem matrícula: escolhe um plano aqui mesmo
                 <form
                   className="pilha-sm"
                   onSubmit={(e) => {

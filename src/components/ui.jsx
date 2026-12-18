@@ -1,7 +1,6 @@
 import { AlertTriangle, Dumbbell, Inbox, LoaderCircle } from "lucide-react";
 import { STATUS, iniciais } from "../utils";
 
-/** Logotipo FORJA. */
 export function Marca({ compacta }) {
   return (
     <span className="marca">
@@ -13,7 +12,6 @@ export function Marca({ compacta }) {
   );
 }
 
-/** Foto da pessoa ou, se não houver, as iniciais do nome. */
 export function Avatar({ nome, foto, tamanho = 44 }) {
   return (
     <span className="avatar" style={{ width: tamanho, height: tamanho, fontSize: tamanho * 0.38 }} aria-hidden="true">
@@ -27,7 +25,6 @@ export function StatusBadge({ status }) {
   return <span className={`badge badge-${s.cor}`}>{s.rotulo}</span>;
 }
 
-/** Rótulo + campo + mensagem de erro. */
 export function Campo({ rotulo, erro, obrigatorio, dica, children }) {
   return (
     <label className="campo">
@@ -81,7 +78,6 @@ export function Erro({ erro, onTentar }) {
   );
 }
 
-/** Linha "rótulo: valor" de uma lista de informações (<dl>). */
 export function Info({ rotulo, children }) {
   return (
     <div className="info">

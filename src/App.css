@@ -1,6 +1,4 @@
-/* Estilos das telas e da estrutura do app. */
 
-/* ───────── login / cadastro ───────── */
 .auth { position: relative; min-height: 100dvh; display: grid; }
 .auth-visual { position: fixed; inset: 0; overflow: hidden; }
 .auth-visual img { width: 100%; height: 100%; object-fit: cover; filter: blur(2px); transform: scale(1.08); }
@@ -52,7 +50,6 @@
   .auth-card { background: var(--c-card); backdrop-filter: none; padding: 1.5rem; }
 }
 
-/* ───────── estrutura do app ───────── */
 .app { min-height: 100dvh; }
 .menu-lateral { display: none; }
 .topo-mobile {
@@ -155,7 +152,6 @@
 .btn-sair { border: 1px solid var(--c-border); color: var(--c-danger); font-weight: 700; }
 .btn-sair:hover { background: var(--c-danger-a15); }
 
-/* ───────── página ───────── */
 .pagina { display: flex; flex-direction: column; min-height: 100%; }
 .pagina-topo {
   display: flex;
@@ -183,7 +179,6 @@
   .pagina-conteudo { padding: 2rem; }
 }
 
-/* ───────── painel ───────── */
 .saudacao { font-size: clamp(2.4rem, 6vw, 3.2rem); margin-bottom: 1.25rem; }
 .totais { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .total {
@@ -252,7 +247,6 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
 }
 @keyframes crescer { from { transform: scaleX(0); } }
 
-/* ───────── listagem de alunos ───────── */
 .filtros { display: grid; gap: 0.75rem; }
 @media (min-width: 760px) {
   .filtros { grid-template-columns: minmax(0, 1fr) 13rem 13rem; }
@@ -291,7 +285,6 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
   .col-vencimento { display: block; }
 }
 
-/* ───────── detalhe do aluno ───────── */
 .perfil-topo { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
 .perfil-nome { font-size: 2.4rem; }
 .infos { display: grid; gap: 0.1rem; }
@@ -300,7 +293,6 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
 .info dt { color: var(--c-muted); font-size: 0.875rem; }
 .info dd { font-weight: 600; text-align: right; }
 
-/* ───────── formulário do aluno ───────── */
 .form-largo { max-width: 52rem; }
 .planos { display: grid; gap: 0.6rem; }
 @media (min-width: 760px) {
@@ -339,7 +331,6 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
   .rodape-acoes .btn { flex: 0 0 12rem; }
 }
 
-/* ───────── perfil ───────── */
 .grade-perfil { display: grid; gap: 1.25rem; align-items: start; }
 @media (min-width: 1000px) {
   .grade-perfil { grid-template-columns: minmax(0, 1fr) 20rem; }
@@ -349,18 +340,15 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
 .permissoes { display: grid; gap: 0.4rem; font-size: 0.9rem; color: var(--c-muted); }
 .permissoes li::before { content: "✓ "; color: var(--c-success); font-weight: 700; }
 
-/* ───────── planos ───────── */
 .plano-card { display: grid; gap: 0.3rem; transition: border-color 0.2s, transform 0.2s var(--ease); }
 .plano-card:hover { border-color: var(--c-primary-a40); transform: translateY(-2px); }
 .plano-nome { font-size: 1.8rem; }
 .plano-preco { font-size: 2.6rem; color: var(--c-primary); margin-bottom: 0.5rem; }
 
-/* ───────── 404 ───────── */
 .nao-encontrado { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 0.75rem; padding: 2rem; text-align: center; }
 .nao-encontrado-codigo { font-size: 8rem; color: var(--c-primary); }
 .nao-encontrado h1 { font-size: 2.4rem; }
 
-/* ───────── treinos e exercícios ───────── */
 .exercicios-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 .exercicio-card { display: grid; padding: 0; overflow: hidden; align-content: start; }
 .exercicio-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -377,7 +365,6 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
 .historico-item:last-child { border-bottom: 0; }
 .historico-obs { display: block; }
 
-/* ───────── avisos e equipe ───────── */
 .aviso { display: grid; gap: 0.75rem; justify-items: start; }
 .aviso > .entre { width: 100%; }
 .aviso-texto { white-space: pre-wrap; }

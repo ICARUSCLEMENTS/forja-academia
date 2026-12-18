@@ -5,7 +5,6 @@ import { LayoutAuth } from "../components/LayoutAuth";
 import { Campo } from "../components/ui";
 import { emailValido } from "../utils";
 
-// O backend tem um login para alunos e outro para a equipe (professores e administradores)
 const TIPOS = [
   { id: "aluno", rotulo: "Sou aluno" },
   { id: "equipe", rotulo: "Sou da equipe" },
@@ -32,7 +31,7 @@ export default function Login() {
     setEnviando(true);
     setErroGeral("");
     try {
-      await entrar(form.email, form.senha, form.tipo); // RotaPublica leva para a página que o usuário tentou abrir
+      await entrar(form.email, form.senha, form.tipo);
     } catch (err) {
       setErroGeral(err.message || "Não foi possível entrar. Verifique seus dados e tente novamente.");
       setEnviando(false);
@@ -72,7 +71,6 @@ export default function Login() {
           {enviando ? "Entrando..." : "Entrar"}
         </button>
 
-        {/* O servidor gratuito do Render "dorme" e pode levar quase um minuto para responder na primeira vez */}
         {enviando && <p className="centro muted pequeno">Se o servidor estiver parado, o primeiro acesso pode levar até 1 minuto.</p>}
 
         <p className="centro muted pequeno">Ainda não tem conta? Peça seu cadastro na recepção da academia.</p>

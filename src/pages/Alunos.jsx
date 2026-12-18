@@ -17,7 +17,6 @@ const ABAS = [
 ];
 
 export default function Alunos() {
-  // Os filtros ficam na URL: dá para recarregar ou compartilhar a busca
   const [params, setParams] = useSearchParams();
   const filtros = {
     busca: params.get("busca") ?? "",
@@ -37,7 +36,6 @@ export default function Alunos() {
     setParams(novos, { replace: true });
   }
 
-  // Espera o usuário parar de digitar (300 ms) antes de buscar
   useEffect(() => {
     if (texto === filtros.busca) return;
     const t = setTimeout(() => filtrar("busca", texto.trim()), 300);

@@ -18,7 +18,6 @@ import Equipe from "./pages/Equipe";
 import Perfil from "./pages/Perfil";
 import NaoEncontrado from "./pages/NaoEncontrado";
 
-/** A tela inicial muda com o perfil: o aluno vê a própria matrícula; a equipe, os totais. */
 function Inicio() {
   const { usuario } = useAuth();
   return usuario.perfil === "aluno" ? <PainelAluno /> : <Painel />;
@@ -30,19 +29,16 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <Routes>
-            {/* Públicas: quem já está logado é levado ao painel */}
             <Route element={<RotaPublica />}>
               <Route path="/login" element={<Login />} />
             </Route>
 
-            {/* Privadas: exigem login */}
             <Route element={<RotaPrivada />}>
               <Route element={<Layout />}>
                 <Route path="/" element={<Inicio />} />
                 <Route path="/avisos" element={<Avisos />} />
                 <Route path="/perfil" element={<Perfil />} />
 
-                {/* Só a equipe (administrador e professor) */}
                 <Route element={<RotaPrivada perfis={["admin", "professor"]} />}>
                   <Route path="/alunos" element={<Alunos />} />
                   <Route path="/alunos/novo" element={<AlunoForm />} />
@@ -52,7 +48,6 @@ export default function App() {
                   <Route path="/exercicios" element={<Exercicios />} />
                 </Route>
 
-                {/* Só administradores */}
                 <Route element={<RotaPrivada perfis={["admin"]} />}>
                   <Route path="/planos" element={<Planos />} />
                   <Route path="/equipe" element={<Equipe />} />

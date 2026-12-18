@@ -14,7 +14,6 @@ const ABAS = [
   { id: "alunos", rotulo: "Treinos de alunos" },
 ];
 
-/** Todos os treinos (equipe): os modelos e os personalizados de cada aluno. */
 export default function Treinos() {
   const avisar = useToast();
   const lista = useApi(treinosApi.listar);

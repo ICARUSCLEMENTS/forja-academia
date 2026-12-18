@@ -2,7 +2,6 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { Carregando } from "./ui";
 
-/** Só deixa passar quem está logado. Com `perfis`, só esses perfis entram. */
 export function RotaPrivada({ perfis }) {
   const { usuario, carregando } = useAuth();
   const location = useLocation();
@@ -13,7 +12,6 @@ export function RotaPrivada({ perfis }) {
   return <Outlet />;
 }
 
-/** Login: quem já está logado vai direto para o painel. */
 export function RotaPublica() {
   const { usuario, carregando } = useAuth();
   const location = useLocation();

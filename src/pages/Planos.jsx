@@ -9,11 +9,10 @@ import { useToast } from "../components/Toast";
 import { Campo, Carregando, Erro, Info, Vazio } from "../components/ui";
 import { duracao, moeda } from "../utils";
 
-/** Planos da academia: cadastro, edição, exclusão e receita (só administradores — ver rota em App.jsx). */
 export default function Planos() {
   const avisar = useToast();
   const { dados, carregando, erro, recarregar } = useApi(planosApi.resumo);
-  const [editando, setEditando] = useState(null); // null = fechado; {} = novo; plano = edição
+  const [editando, setEditando] = useState(null);
   const [excluir, setExcluir] = useState(null);
   const [excluindo, setExcluindo] = useState(false);
   const receitaTotal = dados?.reduce((s, p) => s + p.receitaMensal, 0) ?? 0;
@@ -25,7 +24,7 @@ export default function Planos() {
       avisar("Plano excluído.");
       recarregar();
     } catch (err) {
-      avisar(err.message, "info"); // ex.: plano com matrículas não pode ser excluído
+      avisar(err.message, "info");
     }
     setExcluindo(false);
     setExcluir(null);
@@ -105,7 +104,6 @@ export default function Planos() {
   );
 }
 
-/** Cadastro e edição de plano. A duração é em dias (30 = 1 mês). */
 function FormPlano({ inicial, onSalvo, onCancelar }) {
   const avisar = useToast();
   const [form, setForm] = useState({ nome: inicial.nome ?? "", preco: inicial.preco ?? "", dias: inicial.dias ?? 30, descricao: inicial.descricao ?? "" });

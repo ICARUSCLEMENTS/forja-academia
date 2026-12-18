@@ -9,7 +9,6 @@ import { useToast } from "../components/Toast";
 import { Carregando, Erro, Vazio } from "../components/ui";
 import { data } from "../utils";
 
-/** Mural de avisos: a equipe publica, todos leem e curtem. */
 export default function Avisos() {
   const { usuario } = useAuth();
   const avisar = useToast();
@@ -19,7 +18,6 @@ export default function Avisos() {
   const [excluir, setExcluir] = useState(null);
 
   const equipe = usuario.perfil !== "aluno";
-  // O autor pode apagar o próprio aviso; o administrador apaga qualquer um
   const podeExcluir = (aviso) => usuario.perfil === "admin" || (equipe && aviso.id_instrutor === usuario.id);
 
   async function publicar(e) {

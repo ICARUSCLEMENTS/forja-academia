@@ -22,10 +22,6 @@ function validar(f) {
   return erros;
 }
 
-/**
- * Cadastro de aluno pela equipe (/alunos/novo): cria a conta e a matrícula.
- * O backend ainda não tem rota para a equipe editar um aluno já cadastrado.
- */
 export default function AlunoForm() {
   const planos = useApi(planosApi.listar);
 
