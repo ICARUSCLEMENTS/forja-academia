@@ -34,11 +34,7 @@ export default function Login() {
     try {
       await entrar(form.email, form.senha, form.tipo); // RotaPublica leva para a página que o usuário tentou abrir
     } catch (err) {
-<<<<<<< HEAD
-      setErroGeral(err.message);
-=======
       setErroGeral(err.message || "Não foi possível entrar. Verifique seus dados e tente novamente.");
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
       setEnviando(false);
     }
   }

@@ -160,7 +160,6 @@ const emDia = (a) => a.status === "ativo" || a.status === "vencendo";
 // Algumas rotas do backend têm chaves no próprio caminho (ex.: "{instrutor.id}"); aqui vão codificadas
 const ROTA_PERFIL_INSTRUTOR = "/instrutor/%7Binstrutor.id%7D/editarperfil";
 const ROTA_CANCELAR_MATRICULA = "/matriculation/%7Bmatricula.id_usuario%7D/Destativar";
-<<<<<<< HEAD
 const ROTA_EXCLUIR_INSTRUTOR = "/instrutor/%7Binstrutor.id%7D/deletar%20perfil";
 
 /** Treino no formato das telas: os dados do treino e os exercícios com as séries em ordem. */
@@ -177,8 +176,6 @@ function paraTreino({ treino, exercicios }) {
 
 /** Instrutor sem a senha que o backend devolve. */
 const paraInstrutor = ({ senha: _senha, ...instrutor }) => instrutor;
-=======
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
 
 // ───────── rotas usadas pelas telas ─────────
 
@@ -269,7 +266,6 @@ export const planosApi = {
       return { ...p, alunos: doPlano.length, ativos, receitaMensal: ativos * valorMensal(p) };
     });
   },
-<<<<<<< HEAD
 
   // Só administradores. A duração vai em dias; na edição o backend espera ela como texto.
   criar: ({ nome, preco, descricao, dias }) => request("POST", "/plans", { nome, valor: preco, descricao, duracao: dias }),
@@ -333,8 +329,6 @@ export const equipeApi = {
   listar: async () => (await request("GET", "/instructor")).map(paraInstrutor),
   criar: async (dados) => paraInstrutor(await request("POST", "/instrutor", dados)),
   excluir: (id) => request("DELETE", `${ROTA_EXCLUIR_INSTRUTOR}?id=${id}`),
-=======
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
 };
 
 export const painelApi = {

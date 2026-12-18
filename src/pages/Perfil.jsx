@@ -1,10 +1,6 @@
 import { useState } from "react";
-<<<<<<< HEAD
 import { Link } from "react-router-dom";
 import { LogOut, ShieldCheck, Users, Wallet } from "lucide-react";
-=======
-import { LogOut, ShieldCheck } from "lucide-react";
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
 import { authApi } from "../api/api";
 import { useAuth } from "../context/AuthContext";
 import { Pagina } from "../components/Pagina";
@@ -14,15 +10,9 @@ import { Campo } from "../components/ui";
 import { PERFIS, emailValido, mascaraTelefone } from "../utils";
 
 const PERMISSOES = {
-<<<<<<< HEAD
   admin: ["Cadastrar alunos e matrículas", "Montar treinos e exercícios", "Publicar avisos", "Excluir alunos", "Gerenciar planos e equipe"],
   professor: ["Cadastrar alunos e matrículas", "Montar treinos e exercícios", "Publicar avisos"],
   aluno: ["Ver seu plano e os seus treinos", "Registrar os treinos feitos", "Ler e curtir os avisos"],
-=======
-  admin: ["Cadastrar alunos e matrículas", "Renovar e cancelar planos", "Excluir alunos", "Ver planos e receita"],
-  professor: ["Cadastrar alunos e matrículas", "Renovar e cancelar planos", "Ver painel e listagens"],
-  aluno: ["Ver seu plano e o vencimento", "Editar seu perfil e sua foto"],
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
 };
 
 export default function Perfil() {
@@ -88,7 +78,6 @@ export default function Perfil() {
               ))}
             </ul>
           </section>
-<<<<<<< HEAD
           {/* Atalhos do administrador (no celular, Planos e Equipe não cabem na barra inferior) */}
           {usuario.perfil === "admin" && (
             <section className="card pilha-sm">
@@ -101,8 +90,6 @@ export default function Perfil() {
               </Link>
             </section>
           )}
-=======
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
           <button type="button" className="btn btn-fantasma-perigo" onClick={sair}>
             <LogOut aria-hidden="true" /> Sair da conta
           </button>

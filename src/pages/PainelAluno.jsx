@@ -3,10 +3,7 @@ import { painelApi } from "../api/api";
 import { useApi } from "../api/useApi";
 import { useAuth } from "../context/AuthContext";
 import { Pagina } from "../components/Pagina";
-<<<<<<< HEAD
 import { TreinosDoAluno } from "../components/TreinosDoAluno";
-=======
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
 import { Carregando, Erro, Info, StatusBadge } from "../components/ui";
 import { data, duracao, moeda, prazo, primeiroNome } from "../utils";
 
@@ -72,11 +69,8 @@ export default function PainelAluno() {
               </dl>
             </section>
           </div>
-<<<<<<< HEAD
 
           <TreinosDoAluno idAluno={usuario.id} />
-=======
->>>>>>> cd915d2d7b697618502deb17ede171dc3a77ff6d
         </div>
       )}
     </Pagina>
