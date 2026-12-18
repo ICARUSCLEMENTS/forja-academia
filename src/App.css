@@ -359,3 +359,29 @@ a:hover > .seta { transform: translateX(3px); color: var(--c-primary); }
 .nao-encontrado { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 0.75rem; padding: 2rem; text-align: center; }
 .nao-encontrado-codigo { font-size: 8rem; color: var(--c-primary); }
 .nao-encontrado h1 { font-size: 2.4rem; }
+
+/* ───────── treinos e exercícios ───────── */
+.exercicios-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.exercicio-card { display: grid; padding: 0; overflow: hidden; align-content: start; }
+.exercicio-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.exercicio-card-corpo { display: grid; gap: 0.5rem; justify-items: start; padding: 1rem; }
+.sem-imagem { display: grid; place-items: center; background: var(--c-surface); color: var(--c-subtle); }
+.treino-exercicios { display: grid; gap: 0.5rem; }
+.treino-exercicio { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: var(--r-md); background: var(--c-surface); }
+.treino-exercicio > img, .treino-exercicio > .sem-imagem { width: 3rem; height: 3rem; border-radius: var(--r-md); object-fit: cover; flex-shrink: 0; }
+.treino-exercicio-texto { display: grid; flex: 1; min-width: 8rem; }
+.mini-campo { display: grid; gap: 0.2rem; font-size: 0.75rem; color: var(--c-muted); width: 5.5rem; }
+.campo-flex { flex: 1; min-width: 12rem; }
+.campo-data { width: auto; }
+.historico-item { padding: 0.6rem 0; border-bottom: 1px solid var(--c-border); }
+.historico-item:last-child { border-bottom: 0; }
+.historico-obs { display: block; }
+
+/* ───────── avisos e equipe ───────── */
+.aviso { display: grid; gap: 0.75rem; justify-items: start; }
+.aviso > .entre { width: 100%; }
+.aviso-texto { white-space: pre-wrap; }
+.curtir[aria-pressed="true"] { color: var(--c-primary); border-color: var(--c-primary-a40); }
+.curtir[aria-pressed="true"] svg { fill: currentColor; }
+.membro { display: flex; align-items: flex-start; gap: 1rem; }
+.membro-texto { display: grid; gap: 0.3rem; justify-items: start; flex: 1; min-width: 0; }

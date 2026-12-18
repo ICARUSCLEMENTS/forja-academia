@@ -26,7 +26,7 @@ function reduzirImagem(arquivo, max = 320) {
 }
 
 /** Escolhe uma foto, diminui e devolve em onChange. */
-export function UploadFoto({ nome, valor, onChange }) {
+export function UploadFoto({ nome, valor, onChange, rotulo = "Foto" }) {
   const input = useRef(null);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
@@ -58,7 +58,7 @@ export function UploadFoto({ nome, valor, onChange }) {
         </span>
       </button>
       <div className="upload-info">
-        <strong>Foto</strong>
+        <strong>{rotulo}</strong>
         <span className="muted pequeno">JPG ou PNG, até 5 MB.</span>
         <div className="linha">
           <button type="button" className="btn btn-secundario btn-sm" onClick={() => input.current.click()} disabled={enviando}>

@@ -6,6 +6,7 @@ import { useApi } from "../api/useApi";
 import { useAuth } from "../context/AuthContext";
 import { ConfirmarDialog } from "../components/ConfirmarDialog";
 import { Pagina } from "../components/Pagina";
+import { TreinosDoAluno } from "../components/TreinosDoAluno";
 import { useToast } from "../components/Toast";
 import { Avatar, Carregando, Erro, Info, StatusBadge } from "../components/ui";
 import { data, duracao, moeda, prazo } from "../utils";
@@ -155,6 +156,8 @@ export default function AlunoDetalhe() {
               </dl>
             </section>
           </div>
+
+          <TreinosDoAluno idAluno={aluno.id} equipe />
         </div>
       )}
 

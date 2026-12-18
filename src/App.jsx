@@ -9,7 +9,12 @@ import PainelAluno from "./pages/PainelAluno";
 import Alunos from "./pages/Alunos";
 import AlunoDetalhe from "./pages/AlunoDetalhe";
 import AlunoForm from "./pages/AlunoForm";
+import Treinos from "./pages/Treinos";
+import TreinoForm from "./pages/TreinoForm";
+import Exercicios from "./pages/Exercicios";
+import Avisos from "./pages/Avisos";
 import Planos from "./pages/Planos";
+import Equipe from "./pages/Equipe";
 import Perfil from "./pages/Perfil";
 import NaoEncontrado from "./pages/NaoEncontrado";
 
@@ -34,6 +39,7 @@ export default function App() {
             <Route element={<RotaPrivada />}>
               <Route element={<Layout />}>
                 <Route path="/" element={<Inicio />} />
+                <Route path="/avisos" element={<Avisos />} />
                 <Route path="/perfil" element={<Perfil />} />
 
                 {/* Só a equipe (administrador e professor) */}
@@ -41,11 +47,15 @@ export default function App() {
                   <Route path="/alunos" element={<Alunos />} />
                   <Route path="/alunos/novo" element={<AlunoForm />} />
                   <Route path="/alunos/:id" element={<AlunoDetalhe />} />
+                  <Route path="/treinos" element={<Treinos />} />
+                  <Route path="/treinos/novo" element={<TreinoForm />} />
+                  <Route path="/exercicios" element={<Exercicios />} />
                 </Route>
 
                 {/* Só administradores */}
                 <Route element={<RotaPrivada perfis={["admin"]} />}>
                   <Route path="/planos" element={<Planos />} />
+                  <Route path="/equipe" element={<Equipe />} />
                 </Route>
               </Route>
             </Route>

@@ -160,6 +160,22 @@ const emDia = (a) => a.status === "ativo" || a.status === "vencendo";
 // Algumas rotas do backend têm chaves no próprio caminho (ex.: "{instrutor.id}"); aqui vão codificadas
 const ROTA_PERFIL_INSTRUTOR = "/instrutor/%7Binstrutor.id%7D/editarperfil";
 const ROTA_CANCELAR_MATRICULA = "/matriculation/%7Bmatricula.id_usuario%7D/Destativar";
+const ROTA_EXCLUIR_INSTRUTOR = "/instrutor/%7Binstrutor.id%7D/deletar%20perfil";
+
+/** Treino no formato das telas: os dados do treino e os exercícios com as séries em ordem. */
+function paraTreino({ treino, exercicios }) {
+  return {
+    ...treino,
+    exercicios: exercicios.map((e) => ({
+      id: e.treino_exercicio.id,
+      exercicio: e.exercicio,
+      series: [...e.series].sort((a, b) => a.numero - b.numero),
+    })),
+  };
+}
+
+/** Instrutor sem a senha que o backend devolve. */
+const paraInstrutor = ({ senha: _senha, ...instrutor }) => instrutor;
 
 // ───────── rotas usadas pelas telas ─────────
 
@@ -250,6 +266,69 @@ export const planosApi = {
       return { ...p, alunos: doPlano.length, ativos, receitaMensal: ativos * valorMensal(p) };
     });
   },
+
+  // Só administradores. A duração vai em dias; na edição o backend espera ela como texto.
+  criar: ({ nome, preco, descricao, dias }) => request("POST", "/plans", { nome, valor: preco, descricao, duracao: dias }),
+  atualizar: (id, { nome, preco, descricao, dias }) => request("PATCH", `/plans/${id}`, { nome, valor: preco, descricao, duracao: String(dias) }),
+  excluir: (id) => request("DELETE", `/plans/${id}`),
+};
+
+export const exerciciosApi = {
+  listar: () => request("GET", "/exercicies"), // → [{ id, nome, grupo, imagem, video }]
+  criar: (dados) => request("POST", "/exercises", dados),
+  atualizar: (id, dados) => request("PATCH", `/exercises/${id}`, dados),
+  excluir: (id) => request("DELETE", `/exercises/${id}`),
+};
+
+export const treinosApi = {
+  listar: async () => (await request("GET", "/training")).map(paraTreino),
+  doAluno: async (idAluno) => (await request("GET", `/training/usuer/${idAluno}`)).map(paraTreino),
+
+  /**
+   * dados = { nome, objetivo, descricao, exercicios: [{ id_exercicio, series: [{ numero, peso }] }] }.
+   * Com idAluno vira treino personalizado; sem, vira modelo da academia.
+   */
+  criar: ({ idAluno, ...dados }) => request("POST", idAluno ? `/treino/personalizado/${idAluno}` : "/treino/completo", dados),
+
+  /** Copia um modelo para o aluno. */
+  atribuir: (idTreino, idAluno) => request("POST", `/treino/padrao/${idTreino}/atribuir/${idAluno}`),
+  excluir: (id) => request("DELETE", `/training/${id}`),
+
+  /** O backend só aceita peso inteiro (kg). */
+  alterarPeso: (idSerie, peso) => request("PATCH", `/series/${idSerie}/peso?peso=${Math.round(peso)}`),
+};
+
+export const historicoApi = {
+  /** Aluno: sempre o próprio histórico. Equipe: o do aluno informado. */
+  listar: (idAluno) => request("GET", `/historico-treinos${idAluno ? `?id_usuario=${idAluno}` : ""}`),
+  registrar: ({ idAluno, idTreino, data, observacoes }) =>
+    request("POST", "/historico-treinos", { id_usuario: Number(idAluno), id_treino: Number(idTreino), data_realizacao: data, observacoes: observacoes || null }),
+  excluir: (id) => request("DELETE", `/historico-treinos/${id}`),
+};
+
+export const avisosApi = {
+  /** Avisos da equipe (os "comentários" do backend) com o total de curtidas e a curtida da pessoa logada. */
+  async listar(usuario) {
+    const [comentarios, curtidas] = await Promise.all([request("GET", "/comment"), request("GET", "/like")]);
+    const ehMinha = (c) => (usuario.perfil === "aluno" ? c.id_usuario === usuario.id : c.id_instrutor === usuario.id);
+    return comentarios
+      .map((aviso) => {
+        const doAviso = curtidas.filter((c) => c.id_comentario === aviso.id);
+        return { ...aviso, curtidas: doAviso.length, minhaCurtida: doAviso.find(ehMinha)?.id ?? null };
+      })
+      .sort((a, b) => b.id - a.id);
+  },
+  criar: (texto) => request("POST", "/comment", { texto }),
+  excluir: (id) => request("DELETE", `/comment/${id}/excluircomentario`),
+  curtir: (id) => request("POST", `/like?id_comentario=${id}`),
+  descurtir: (idCurtida) => request("DELETE", `/like/${idCurtida}/excluircurtida`),
+};
+
+/** Professores e administradores (só o administrador pode usar estas rotas). */
+export const equipeApi = {
+  listar: async () => (await request("GET", "/instructor")).map(paraInstrutor),
+  criar: async (dados) => paraInstrutor(await request("POST", "/instrutor", dados)),
+  excluir: (id) => request("DELETE", `${ROTA_EXCLUIR_INSTRUTOR}?id=${id}`),
 };
 
 export const painelApi = {

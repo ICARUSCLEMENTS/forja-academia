@@ -3,6 +3,7 @@ import { painelApi } from "../api/api";
 import { useApi } from "../api/useApi";
 import { useAuth } from "../context/AuthContext";
 import { Pagina } from "../components/Pagina";
+import { TreinosDoAluno } from "../components/TreinosDoAluno";
 import { Carregando, Erro, Info, StatusBadge } from "../components/ui";
 import { data, duracao, moeda, prazo, primeiroNome } from "../utils";
 
@@ -68,6 +69,8 @@ export default function PainelAluno() {
               </dl>
             </section>
           </div>
+
+          <TreinosDoAluno idAluno={usuario.id} />
         </div>
       )}
     </Pagina>

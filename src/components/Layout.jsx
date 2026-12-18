@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, LogOut, UserRound, Users, Wallet } from "lucide-react";
+import { Dumbbell, LayoutDashboard, LogOut, Megaphone, ShieldCheck, UserRound, Users, Wallet } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { PERFIS, primeiroNome } from "../utils";
 import { ConfirmarDialog } from "./ConfirmarDialog";
@@ -10,7 +10,11 @@ import { Avatar, Marca } from "./ui";
 const MENU = [
   { to: "/", rotulo: "Painel", icone: LayoutDashboard, end: true },
   { to: "/alunos", rotulo: "Alunos", icone: Users, perfis: ["admin", "professor"] },
-  { to: "/planos", rotulo: "Planos", icone: Wallet, perfis: ["admin"] },
+  { to: "/treinos", rotulo: "Treinos", icone: Dumbbell, perfis: ["admin", "professor"] },
+  { to: "/avisos", rotulo: "Avisos", icone: Megaphone },
+  // soDesktop: no celular a barra inferior não comporta tudo; o admin chega aqui pela tela de Perfil
+  { to: "/planos", rotulo: "Planos", icone: Wallet, perfis: ["admin"], soDesktop: true },
+  { to: "/equipe", rotulo: "Equipe", icone: ShieldCheck, perfis: ["admin"], soDesktop: true },
   { to: "/perfil", rotulo: "Perfil", icone: UserRound },
 ];
 
@@ -31,8 +35,8 @@ export function Layout() {
     navigate("/login", { replace: true });
   }
 
-  const links = (classe) =>
-    itens.map((item) => (
+  const links = (classe, celular = false) =>
+    itens.filter((item) => !(celular && item.soDesktop)).map((item) => (
       <NavLink key={item.to} to={item.to} end={item.end} className={classe}>
         <item.icone aria-hidden="true" />
         <span>{item.rotulo}</span>
@@ -71,7 +75,7 @@ export function Layout() {
       </main>
 
       <nav className="menu-inferior" aria-label="Navegação">
-        {links("menu-inferior-link")}
+        {links("menu-inferior-link", true)}
       </nav>
 
       <ConfirmarDialog
